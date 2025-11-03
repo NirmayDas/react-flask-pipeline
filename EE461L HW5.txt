@@ -1,0 +1,47 @@
+﻿EE461L Homework React-Flask-Heroku 
+Version 10212025 
+Bringing React, Flask, Heroku together 
+  
+
+In Homework 4, you created a front-end application where users can see a list of  projects they are authorized to join, view the hardware checked out from each  hardware set, and join and leave projects. Below is a sketch of the page that you  created 
+.   Task 1: 
+Create the server-side code (backend) for the front-end code that you created in  HW04. As part of this task, you are required to create the following functions: 
+def checkIn_hardware(projectId, qty) 
+This function queries the projectId and quantity from the URL and returns the  project id and quantity to the front end. The front end displays a pop-up message
+which says “<qty> hardware checked in” 
+def checkOut_hardware(projectid, qty) 
+This function queries the projectId and quantity from the URL and returns the  project id and quantity to the front end. The front end displays a pop-up message  which says “<qty> hardware checked out” 
+def joinProject(projectid) 
+This function queries the projectId from the URL and returns the project id to the  front end. The front end displays a pop-up message which says “Joined <projectId>” 
+def leaveProject(projectid) 
+This function queries the projectId from the URL and returns the project id to the  front end. The front end displays a pop-up message which says “Left <projectId>” 
+Note 1: Each function definition should have the appropriate route decorator for  the URL from the front-end application. 
+Note 2: In the team project, you will connect to Mongodb in the above functions  and perform additional steps such as 
+a) Check if the hardware is available for checkout 
+b) Decrement the available hardware quantity by the amount requested c)  Increment the available hardware quantity by the amount to be checked in d) Check if user is authorized to join a project 
+e) Check if the user has joined the project they are asking to leave f) Others 
+To keep the homework simple, we are not asking you to connect to Mongodb. You  will define the API, parse the URL, and return information to the front-end code
+Task 2: 
+Thistask is mandatory. Please ensure you have Heroku accessthrough the  GitHub student pack, and then complete this task as it is a key part of  learning for this course. 
+Learn how the toolchain (React, Heroku, Flask) isintegrated into your workflow. To  do this, follow this tutorial: https://medium.com/swlh/how-to-deploy-a-react python-flask-project-on-heroku-edb99309311 
+It is a simple step by step tutorial that ensures that a React Getting Started  example, Python flask example, and Heroku setup work together. The instructions  for Flask and Heroku are like what we did in the class last week. These files are  provided in canvas. 
+Deploy your application from Task 1 to Heroku. For this, create a Python Flask App  following the tutorial above and/or the steps we followed in the class last week. Deploy this application to Heroku. 
+Rubric 
+Requirement 
+	Points
+	def checkIn_hardware(projectId, qty) 
+	1.5
+	def checkOut_hardware(projectid, qty) 
+	1.5
+	def joinProject(projectid) 
+	1.5
+	def leaveProject(projectid) 
+	1.5
+	Deployment to Heroku 
+	3
+	
+
+
+
+What to submit: 
+1. The link to the application, deployed on Heroku.

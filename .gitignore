@@ -1,0 +1,14 @@
+# Node / React
+hw4-react/node_modules/
+hw4-react/.env*
+hw4-react/build/
+
+# Python / Flask
+.venv/
+__pycache__/
+*.pyc
+
+# OS / Editor
+.DS_Store
+.vscode/
+

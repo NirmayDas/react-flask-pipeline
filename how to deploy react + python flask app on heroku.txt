@@ -1,0 +1,391 @@
+﻿11/3/25, 10:02 AM 
+How to Deploy a React + Python Flask Project on Heroku | by Steffy Lo | The Startup | Medium 
+All your favorite parts of 
+Medium are now in one 
+sidebar for easy access. 
+Okay, got it 
+This member-only story is on us. Upgrade to access all of Medium. 
+Member-only story 
+How to Deploy a React + Python Flask Project on Heroku 
+S Steffy Lo Follow 
+4 min read. May 16, 2020 
+132 
+Q1 
++3 
+React 
+K 
+HEROKU 
+Flask 
+web development, one drop at a time 
+Setting Up For Deployment 
+First, you'll need to build your React project by running the following 
+command: 
+https://medium.com/swlh/how-to-deploy-a-react-python-flask-project-on-heroku-edb99309311 
+1/12 
+11/3/25, 10:02 AM 
+All your favorite parts of 
+Medium are now in one 
+sidebar for easy access. 
+How to Deploy a React + Python Flask Project on Heroku | by Steffy Lo | The Startup | Medium 
+Q Search 
+Open in app 7 
+at we want to deploy onto Heroku. 
+build 
+asset-manifest.json 
+favicon.ico 
+index.html 
+logo192.png 
+logo512.png 
+manifest.json robots.txt 
+service-worker.js 
+static 
+Write 
+N 
+པཟvསབས ཨPP་ཨ• 
+Inside the folder should look something like the above, where index.html is 
+the page we want to load as soon as the flask app starts. We can do this by 
+adding the following route: 
+@app.route('/') 
+def index(): 
+return app.send_static_file('index.html') 
+However, this route won't work just yet. Before that, we'll need to point our static folder to the "build" directory. This can be done by passing in some arguments when creating the Flask app instance like so: 
+app = Flask (__name_ static_folder='./build', static_url_path='/') 
+https://medium.com/swlh/how-to-deploy-a-react-python-flask-project-on-heroku-edb99309311 
+2/12 
+11/3/25, 10:02 AM 
+How to Deploy a React + Python Flask Project on Heroku | by Steffy Lo | The Startup | Medium 
+• The static_folder argument tells Flask where the static folder is. By default this will be located in the same directory where the application is 
+All your favorite parts of 
+Medium are now in one 
+sidebar for easy access. 
+ath argument tells Flask what is the URL prefix for all lefault is /static. By changing it to the root URL, we now 
+pend every static file with /static 
+Finally, we want our app to run on the standard port 80. 
+if 
+80)) 
+_name__ == 
+"__main__": 
+app.run(host='0.0.0.0', debug=False, port-os. environ.get('PORT', 
+Note that if you're using React Router to route your pages, you'll need to take 
+an additional step and handle this on the server. To prevent it from returning a 404 not found error on the routes you've specified on your React app, simply redirect it to index.html. 
+@app.errorhandler (404) 
+def not_found (e): 
+return app.send_static_file('index.html') 
+Installing gunicorn 
+Gunicorn is a python WSGI HTTP server that will serve your Flask application at Heroku. 
+pip install gunicorn 
+https://medium.com/swlh/how-to-deploy-a-react-python-flask-project-on-heroku-edb99309311 
+3/12 
+11/3/25, 10:02 AM 
+How to Deploy a React + Python Flask Project on Heroku | by Steffy Lo | The Startup | Medium 
+Note: if you don't have pip yet, you'll have to install it first. 
+rements.txt file in your project root folder using the 
+All your favorite parts of 
+Medium are now in one 
+sidebar for easy access. 
+1: 
+pip freeze > requirements.txt 
+Run the command within the project root folder and make sure that the generated requirements.txt file is in your project root folder. Your app will not be deployed correctly if it is not in the root folder! 
+Procfile 
+Create a Procfile in the project root folder and add the following line. when 
+creating the file, make sure that your Procfile doesn't have any extensions 
+like .txt 
+web: gunicorn app:name 
+app represents the name of the python file that runs your application or the name of the module it is in. name represents your app name. If your application runs from a server.py file and looks like... 
+from flask import Flask flask_app = Flask (__name___) 
+@flask_app.route('/') 
+def index(): 
+return app.send_static_file('index.html') 
+https://medium.com/swlh/how-to-deploy-a-react-python-flask-project-on-heroku-edb99309311 
+4/12 
+11/3/25, 10:02 AM 
+if __name__ 
+= 
+How to Deploy a React + Python Flask Project on Heroku | by Steffy Lo | The Startup | Medium '__main__': 
+flask_app.run (host='0.0.0.0', debug=False, port=os.environ.get('PORT', 80)) 
+All your favorite parts of 
+Medium are now in one 
+sidebar for easy access. 
+d the following line in your Procfile instead: 
+web: gunicorn server: flask_app 
+We're now ready to deploy! 
+Deploying to Heroku 
+If you don't already have the Heroku CLI on your system, start by installing 
+it: https://devcenter.heroku.com/articles/heroku-cli 
+After installing Heroku, login to Heroku from your terminal using the following command: 
+heroku login 
+Next, initialize a git repository. You can skip this step if you've already initialized one. 
+git init 
+Creating the Heroku App 
+https://medium.com/swlh/how-to-deploy-a-react-python-flask-project-on-heroku-edb99309311 
+5/12 
+11/3/25, 10:02 AM 
+How to Deploy a React + Python Flask Project on Heroku | by Steffy Lo | The Startup | Medium 
+Now, we will want to create a Heroku app. In the following example, we are creating a Heroku app with the name "react-flask-app". Note that your 
+All your favorite parts of 
+Medium are now in one 
+sidebar for easy access. 
+ccessed from the link https://<insert-app- 
+Go ahead and choose the best name that is available for 
+heroku create react-flask-app 
+Then, add the remote heroku git repository, replacing "react-flask-app" with the name of the heroku app you chose: 
+heroku git: remote a react-flask-app 
+Deploy! Push to Heroku Master Branch 
+git add . 
+git commit -m "initial commit for heroku" 
+git push heroku master 
+If you want to push from a different branch, say develop branch, you can use the following command instead: 
+git push heroku develop: master 
+Finally, make sure that the files you want are right where you want it to be: 
+https://medium.com/swlh/how-to-deploy-a-react-python-flask-project-on-heroku-edb99309311 
+6/12 
+11/3/25, 10:02 AM 
+How to Deploy a React + Python Flask Project on Heroku | by Steffy Lo | The Startup | Medium 
+heroku run bash -a react-flask-app 
+$ ls 
+All your favorite parts of 
+Medium are now in one 
+sidebar for easy access. 
+ng, exit and return to the terminal. 
+$ exit 
+Congratulations! Your app is now deployed! 
+Simply go to react-flask-app.herokuapp.com (where react-flask-app is the name you chose for your app) and you should see your newly deployed app! 
+P.S. A personal React + Flask Project I've deployed on Heroku can be found here: https://animania-pwa.herokuapp.com 
+Repository Link: https://github.com/steffy-lo/animania 
+Feel free to check out my directory structure when you get lost. Personally, I think it's clearer to see concrete examples. 
+If you want to learn more about the project I've built, my friend has written a 
+post about it which you can see here 
+Python 
+Flask 
+Heroku 
+Software Development 
+React 
+https://medium.com/swlh/how-to-deploy-a-react-python-flask-project-on-heroku-edb99309311 
+7/12 
+11/3/25, 10:02 AM 
+How to Deploy a React + Python Flask Project on Heroku | by Steffy Lo | The Startup | Medium 
+All your favorite parts of 
+Medium are now in one sidebar for easy access. 
+The Startup 
+Last published 3 days ago 
+ilding your thing. Follow to join The Startup's +8 million monthly 
+Itautis & Tin followers. 
+Written by Steffy Lo 
+S 
+128 followers 15 following 
+Responses (1) 
+N 
+Nirmay 
+What are your thoughts? 
+Follow 
+Follow 
+O 
+N 
+Hey! 
+Nikolskvarilova 
+Jul 18, 2020 
+I really like your tutorial, but I have got a problem. I have all my Python stuff in a one file called api (/api/app.py), 
+instead of having app.py in the root directory. I do not know what to change to make it work. 
+I would really appreciate some help. 
+Thanks, have a nice day! 
+1 reply 
+Reply 
+https://medium.com/swlh/how-to-deploy-a-react-python-flask-project-on-heroku-edb99309311 
+8/12 
+11/3/25, 10:02 AM 
+How to Deploy a React + Python Flask Project on Heroku | by Steffy Lo | The Startup | Medium 
+All your favorite parts of 
+Medium are now in one 
+sidebar for easy access. 
+Lo and The Startup 
+http://www. 
+P PayPal 
+replit 
+In The Startup by Steffy Lo 
+Building a Subscription-Based E- Commerce Site with PayPal &... 
+Hi everyone, today I'd like to share my experience in building a tier-based... 
+In The Startup by Anirban Kar 
+What the Smartest People I Know Are Quietly Learning 
+Because hustle isn't (always) enough. 
+Mar 19 
+35 
++3 
+Oct 2 
+4.4K 
+132 
++3 
+https://medium.com/swlh/how-to-deploy-a-react-python-flask-project-on-heroku-edb99309311 
+9/12 
+11/3/25, 10:02 AM 
+All your favorite parts of 
+Medium are now in one 
+sidebar for easy access. 
+How to Deploy a React + Python Flask Project on Heroku | by Steffy Lo | The Startup | Medium 
+? 
+MCP 
+MCP 
+Explained: Everything You Need 
+to Know 
+In The Startup by Liam Hunter-Bailey 
+I Completed Italian on Duolingo- Was It Honestly Worth Doing? 
+87,000 XP later-My unfiltered review of the world's most popular language learning app 
+Sep 30 
+3.3K 
+88 
+C+ 
+S Steffy Lo 
+MCP Explained: All you need to know 
+Okay, let's dive into something I think is genuinely exciting in the Al space right now:... 
+Apr 16 
+See all from Steffy Lo 
+See all from The Startup 
+Recommended from Medium 
+:2510.01171v3 [cs.CL] 10 Oct 2025 
+ABSTRACT 
+Post-training alignment often reduces LLM diversity, leading to a phenomenon known as mode collapse. Unlike prior work that attributes this effect to algorithmic limitations, we identify a fundamental, pervasive data-level driver: typicality bias in preference data, whereby annotators systematically favor familiar text as a result of well-established findings in cognitive psychology. We formalize this bias theoretically, verify it on preference datasets empirically, and show that it plays a central role in mode collapse. Motivated by this analysis, we introduce Verbalized Sampling (VS), a simple, training-free prompting strategy to circumvent mode collapse. VS prompts the model to verbalize a probability distribution over a set of responses (e.g., "Generate 5 jokes about coffee and their corresponding probabilities"). Comprehensive experiments show that VS significantly improves performance across creative writing (poems, stories, jokes), dialogue simulation, open-ended QA, and synthetic data generation, without sacrificing factual accuracy and safety. For instance, in creative writing. VS increases diversity by 1.6-2.1x over direct prompting. We further observe an emergent trend that more capable models benefit more from VS. In sum, our work provides a new data-centric perspective on mode collapse and a practical inference-time remedy that helps unlock pre-trained generative diversity. 
+Problem: Typicality Bias 
+Causes Mode Collapse 
+Tall mainka shoid atten 
+Solution: Verbalized Sampling (VS) Mitigates Mode Collapse 
+Different prompts collapse to different modes: 
+OFE 
+Ser Text 
+ooo n8n 
+Lismat At 
+Agent 
+Drive Agent 
+Google Drive Agent 
+Google Drive Agent 
+Search Media Chunge 
+https://medium.com/swlh/how-to-deploy-a-react-python-flask-project-on-heroku-edb99309311 
+d a text roessage 
+Message 
+田 
+3 
+10/12 
+11/3/25, 10:02 AM 
+How to Deploy a React + Python Flask Project on Heroku | by Steffy Lo | The Startup | Medium 
+In Generative Al by Adham Khaled 
+Stanford Just Killed Prompt 
+All your favorite parts of 
+Medium are now in one 
+sidebar for easy access. 
+Words (And I... 
+›u the same boring nique unlocks 2x... 
+In Augmented Al by Ritesh Kanjee 
+When I integrated Google Drive, everything changed. 
+My Al Assistant Now Manages My Google Drive 
+314 
+Oct 26 
+easypython.org 
++3 
+EASYPYTHON ORG 
+A Alex 
+Flask Basics: Routes, Requests, and Responses 
+Creating a foundation in backend development with routes, user requests, and... 
+PZ In PyZilla | Python by Azeem Teli 
+15 GitHub Repos Every Python Developer Should Star in 2025 
+You know how people say, "Don't judge a book by its cover"? Yeah, well... developers don't... 
+Oct 2 
+C+ 
+... 
+Sep 29 
+16 
+Django for Machine Learning 
+dj 
++ New content 
+a 
+September 24, 2025 Week 39 
+Month 
+Week 
+Three days 
+Day 
+Journal 
+#Everes 
++ Finance +Video Game 
+Movies & TV 
+Calendar 
+Forel 
+Cojects 
+Wednesday 
++ New Type 
+Journals 
+Events 
+Finances 
+Books 
+Video Games 
+Predictions 
+75 
+Board Games 
+Wargaming 
+Instatations 
+Movies & TV 
+Daily note 
+Tags 
+Apogee 
+Ordo 
+Domains 
+Exercise-Basic 8, 40 min run 
+⚫ none 
+Highlights 
+Consuetude 
+Adact 
+Knowledge 
+Pills (15g creatine) 
+Courses 
+120get 70% 
+Ουσίες 
+Goals 
+Typing tests 
+Article 
+Newaktter 
+Odyssey 
+Sports 
+a Nutrition 
+th Daily Notes 
+Tags 
+mages 
+Otium 
+Daity discovery 
+... 
+Today 
+B 
+September v 2025- 
+M 
+Tu 
+TH 
+Sa Sar 
+4 
+10 
+12 
+14 
+น 
+17 18 19 20 21 
+24 25 126 27 28 
+29 
+2 
+4. 
+30 
+11 
+12 
+Codastra 
+Django for Machine Learning, Done Right 
+Ship real ML features with Django-fast, secure, and maintainable. 
+T Tosny 
+7 Websites I Visit Every Day in 2025 
+If there is one thing I am addicted to, besides coffee, it is the internet. 
+https://medium.com/swlh/how-to-deploy-a-react-python-flask-project-on-heroku-edb99309311 
+11/12 
+11/3/25, 10:02 AM 
+Oct 2 
+20 
+All your favorite parts of 
+Medium are now in one 
+sidebar for easy access. 
+How to Deploy a React + Python Flask Project on Heroku | by Steffy Lo | The Startup | Medium 
+>ns 
+Sep 23 
+6.4K 
+232 
+https://medium.com/swlh/how-to-deploy-a-react-python-flask-project-on-heroku-edb99309311 
+12/12
